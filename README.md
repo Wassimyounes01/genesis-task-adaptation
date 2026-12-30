@@ -4,11 +4,30 @@
 
 ![MIT](https://img.shields.io/badge/license-MIT-blue.svg) ![Node](https://img.shields.io/badge/node-%3E%3D20-green.svg)
 
-`genesis-task-adaptation` records bounded evidence checkpoints and makes a plan change explicit. A checkpoint is tied to a registered plan hash, a proposed revision can be accepted or rejected with an actor and reason, source-backed acceptance requires a caller-provided revalidation hook, and accepted changes that request a recheck remain pending until newer evidence clears them.
+Keep track of **what must be checked again** when a requirement changes or a test fails. Record who approved the change and why the original result needs another look.
 
 **Plan-bound revisions.** **Durable recheck requirements.** **Explicit evidence gates.**
 
 [Use cases](#use-cases) · [How it works](#how-it-works) · [Quickstart](#quickstart) · [API](#api) · [Comparison](#comparison) · [Limitations](#limitations) · [Related components](#related-components)
+
+## Was the correction actually checked?
+
+A check fails and the team agrees to rerun it. The demo records that decision as `accepted`, yet `recheck required` is still true. Only a later result that passes the supplied validation clears the reminder.
+
+- **Track a correction** — Attach a revised requirement to the affected task. The next person can see the reason for the change without searching a chat transcript.
+- **Recover after a restart** — Reload outstanding checks and their decision history. A repeated notification with the same event ID can be recognized without opening a second revision.
+
+> [!TIP]
+> Run `node examples/demo.cjs`. In the [example](examples/demo.cjs), compare the decision to accept the revision with the later call to `markRechecked`.
+
+Your application performs the work and validates the new evidence. Accepting a proposed change records the decision only.
+
+<details>
+<summary><strong>Technical overview</strong></summary>
+
+`genesis-task-adaptation` records bounded evidence checkpoints and makes a plan change explicit. A checkpoint is tied to a registered plan hash, a proposed revision can be accepted or rejected with an actor and reason, source-backed acceptance requires a caller-provided revalidation hook, and accepted changes that request a recheck remain pending until newer evidence clears them.
+
+</details>
 
 ## Use cases
 
