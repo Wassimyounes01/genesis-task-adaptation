@@ -1,3 +1,8 @@
+> [!NOTE]
+> **Moved to `genesis-suite`.** Keep your current installation. For updates and new issues, use the maintained project. This repository preserves the previous version and its history.
+>
+> **[Open genesis-suite](../../../../genesis-suite/tree/codex/initial-release/modules/genesis-task-adaptation)** · [Download this component only](../../../../genesis-suite/releases/download/standalone-2026.12/genesis-task-adaptation.zip)
+
 ![Task Adaptation](docs/cover-v2.svg)
 
 # genesis-task-adaptation
@@ -53,8 +58,7 @@ The flow image shows the state transition: observation becomes a proposed revisi
 ## Quickstart
 
 ```sh
-git clone https://github.com/Wassimyounes01/genesis-task-adaptation.git
-cd genesis-task-adaptation
+# Open a terminal inside the extracted project folder.
 npm test
 npm run demo
 ```
@@ -114,8 +118,8 @@ The tests cover source-backed acceptance, stale-source rejection, immutable plan
 
 ## Related components
 
-- [genesis-plan-graph](https://github.com/Wassimyounes01/genesis-plan-graph) validates the dependency and ownership plan before execution.
-- [genesis-task-ledger](https://github.com/Wassimyounes01/genesis-task-ledger) records checked artifacts and independent review.
-- [genesis-context-graph](https://github.com/Wassimyounes01/genesis-context-graph) supplies source-backed context candidates and approval evidence.
-- [genesis-worker-router](https://github.com/Wassimyounes01/genesis-worker-router) handles bounded provider invocation.
-- [genesis-suite](https://github.com/Wassimyounes01/genesis-suite) integrates the public modules.
+- **genesis-plan-graph** validates the dependency and ownership plan before execution.
+- **genesis-task-ledger** records checked artifacts and independent review.
+- **genesis-context-graph** supplies source-backed context candidates and approval evidence.
+- **genesis-worker-router** handles bounded provider invocation.
+- **genesis-suite** integrates the public modules.
